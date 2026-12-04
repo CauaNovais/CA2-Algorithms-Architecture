@@ -1,7 +1,7 @@
 # CA2-Algorithms-Architecture
 
 1.Class employee.java.
-In this class it represents one employee in your Department Store system.
+In this class it represents one employee in the Department Store system.
 It stores the employee's personal and work information, such as their name, salary, department and manager type.
 
 2.ManagerType.java 
