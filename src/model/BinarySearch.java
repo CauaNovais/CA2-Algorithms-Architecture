@@ -2,28 +2,29 @@ package model;
 
 import java.util.List;
 
+//Binary Search algorithm
 public class BinarySearch {
 
-    // Searches for an employee by full name using recursion
+    // Public method used to search for an employee by their full name
     public static Employee search(List<Employee> employees, String name) {
-
+        //check if the list and search name are valid
         if (employees == null || name == null || name.trim().isEmpty()) {
             return null;
         }
-
+        // Start searching from the first to the last position
         return binarySearch(employees, name.trim(), 0, employees.size() - 1);
     }
 
-    // Recursive Binary Search method
+    //Binary Search method: searches through the sorted employee list
     private static Employee binarySearch(
             List<Employee> employees, String name, int low, int high) {
 
-        // The employee was not found
+        //If the starting position passes the ending position, the employee was not found
         if (low > high) {
             return null;
         }
 
-        // Find the middle position
+        //Find the middle position
         int middle = low + (high - low) / 2;
 
         Employee middleEmployee = employees.get(middle);

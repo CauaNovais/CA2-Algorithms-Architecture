@@ -1,23 +1,24 @@
 
 package model;
 
+//represents one individual node in the employee binary tree
 public class EmployeeNode {
 
-    // Employee information stored in this node
+    //stores the employee object and all its info
     private Employee employee;
 
-    // References to the two possible child nodes
+    //It reference to the two possible child nodes(left and right)
     private EmployeeNode left;
     private EmployeeNode right;
 
     // Constructor
     public EmployeeNode(Employee employee) {
         this.employee = employee;
-        this.left = null;
-        this.right = null;
+        this.left = null; // New nodes start without any child nodes
+        this.right = null; 
     }
 
-    // Getters
+    // Getters:allow other classes to access the node info
     public Employee getEmployee() {
         return employee;
     }
@@ -30,7 +31,7 @@ public class EmployeeNode {
         return right;
     }
 
-    // Setters
+    // Setters: allow the tree to connect child nodes
     public void setLeft(EmployeeNode left) {
         this.left = left;
     }

@@ -1,24 +1,25 @@
 package model;
 
+//In this class it represents an employee in the department store
 public class Employee {
 
-    // Employee personal information
+    //Variables used to store the employee's personal information
     private String firstName;
     private String lastName;
     private String gender;
     private String email;
 
-    // Employee work information
+    // Variables used to store the employee's work details
     private double salary;
     private String department;
     private String position;
     private String jobTitle;
     private String company;
 
-    // Manager classification
+    // Stores the employee's management level using the ManagerType enum
     private ManagerType managerType;
 
-    // Constructor: receives all employee information
+    // The constructor to create an employee with all their info
     public Employee(String firstName, String lastName,
                     String gender, String email,
                     double salary, String department,
@@ -37,11 +38,12 @@ public class Employee {
         this.managerType = managerType;
     }
 
-    // Returns the employee's full name
+    //It combines the first and last name to return the employee's full name
     public String getFullName() {
         return firstName + " " + lastName;
     }
 
+    // Getter methods allow other classes to access employee information
     public String getFirstName() {
         return firstName;
     }
@@ -70,8 +72,8 @@ public class Employee {
         return managerType;
     }
 
-    // Displays employee information
-    @Override
+    //Returns the employee informations in a readable format when displayed
+    @Override //Indicates that this method replaces the inherited version from Java's Object class.
     public String toString() {
         return "Name: " + getFullName()
                 + " | Manager Type: " + managerType

@@ -3,12 +3,13 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+//This class manages the employee records in the system
 public class EmployeeManager {
 
-    // Stores all employees in memory
+    //List used to store all employee objects
     private List<Employee> employees;
 
-    // Constructor: starts with the existing employee records
+    // Constructor: receives the existing employees and creates a copy of the list
     public EmployeeManager(List<Employee> employees) {
         this.employees = new ArrayList<>(employees);
     }
@@ -16,17 +17,20 @@ public class EmployeeManager {
     // Checks whether a department already exists
     public boolean departmentExists(String department) {
 
+        //Reject empty or null department names
         if (department == null || department.trim().isEmpty()) {
             return false;
         }
 
+        //go thru the employee list and check their departments
         for (Employee employee : employees) {
-            if (employee.getDepartment().equalsIgnoreCase(
-                    department.trim())) {
+            //Compare department names without considering uppercase or lowercase
+            if (employee.getDepartment().equalsIgnoreCase(department.trim())) {
                 return true;
             }
         }
 
+        //false if the department was not found
         return false;
     }
 
@@ -51,7 +55,7 @@ public class EmployeeManager {
             return false;
         }
 
-        // Create the new employee
+        //Create a new Employee object using the information provided
         Employee newEmployee = new Employee(
                 firstName.trim(),
                 lastName.trim(),
@@ -63,8 +67,10 @@ public class EmployeeManager {
                 managerType.toString(),
                 "Department Store",
                 managerType
+                // the "" is for the email, position, and job title which are not provided in this method
         );
 
+        //add the new employee to the existing employee list
         employees.add(newEmployee);
 
         System.out.println("Employee added successfully!");
